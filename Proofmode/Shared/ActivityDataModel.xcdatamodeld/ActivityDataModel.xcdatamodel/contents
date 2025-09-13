@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23C71" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="YES" userDefinedModelVersionIdentifier="">
+    <entity name="Activity" representedClassName=".Activity" syncable="YES" codeGenerationType="category">
+        <attribute name="activityType" attributeType="Integer 16" valueTransformerName="ActivityTypeTransformer" defaultValueString="0" usesScalarValueType="YES" customClassName=".ActivityType"/>
+        <attribute name="data" optional="YES" attributeType="String"/>
+        <attribute name="fileName" optional="YES" attributeType="String"/>
+        <attribute name="id" attributeType="String"/>
+        <attribute name="startTime" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="items" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="DbItem" inverseName="activity" inverseEntity="DbItem"/>
+    </entity>
+    <entity name="DbItem" representedClassName=".DbItem" syncable="YES" codeGenerationType="category">
+        <attribute name="assetIdentifier" optional="YES" attributeType="String"/>
+        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="mediaItemHash" attributeType="String"/>
+        <attribute name="mediaType" attributeType="String"/>
+        <attribute name="url" optional="YES" attributeType="URI"/>
+        <relationship name="activity" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Activity" inverseName="items" inverseEntity="Activity"/>
+    </entity>
+</model>

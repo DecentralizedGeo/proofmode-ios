@@ -1,0 +1,15 @@
+{
+  "originHash" : "41c58f86c930da82e8c2345cee5ad988be1b313267ed325f15265d06474bc980",
+  "pins" : [
+    {
+      "identity" : "simple-c2pa",
+      "kind" : "remoteSourceControl",
+      "location" : "https://gitlab.com/guardianproject/proofmode/simple-c2pa.git",
+      "state" : {
+        "revision" : "96ff3a3d57b5938712cab30d620b065a608c5d92",
+        "version" : "0.0.16"
+      }
+    }
+  ],
+  "version" : 3
+}
