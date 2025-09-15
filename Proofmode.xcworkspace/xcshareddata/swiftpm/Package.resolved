@@ -2,6 +2,15 @@
   "originHash" : "41c58f86c930da82e8c2345cee5ad988be1b313267ed325f15265d06474bc980",
   "pins" : [
     {
+      "identity" : "privy-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/privy-io/privy-ios",
+      "state" : {
+        "revision" : "4d38e68c5cbf3b464ac7d5040a2ffc7acd432f39",
+        "version" : "2.3.0"
+      }
+    },
+    {
       "identity" : "simple-c2pa",
       "kind" : "remoteSourceControl",
       "location" : "https://gitlab.com/guardianproject/proofmode/simple-c2pa.git",

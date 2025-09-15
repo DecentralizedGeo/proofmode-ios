@@ -11,6 +11,7 @@ import DeviceCheck
 import LibProofMode
 import AppTrackingTransparency
 import AuthenticationServices
+import PrivySDK
 
 class Settings: ObservableObject {
     static let shared = Settings()
@@ -77,6 +78,19 @@ class Settings: ObservableObject {
     @Published var optionBlockAI: Bool = Settings.defaults.boolWithDefault(UserDefaults.PREF_OPTION_AI, defaultValue: UserDefaults.PREF_OPTION_AI_DEFAULT) {
         didSet { Settings.defaults.set(self.optionBlockAI, forKey: UserDefaults.PREF_OPTION_AI) }
     }
+    @Published var optionWeb3Wallet: Bool = Settings.defaults.boolWithDefault(UserDefaults.PREF_OPTION_WEB3_WALLET, defaultValue: UserDefaults.PREF_OPTION_WEB3_WALLET_DEFAULT) {
+        didSet { 
+            Settings.defaults.set(self.optionWeb3Wallet, forKey: UserDefaults.PREF_OPTION_WEB3_WALLET)
+            // Sync with Privy manager
+            if optionWeb3Wallet != PrivyManager.shared.isConnected {
+                if optionWeb3Wallet {
+                    PrivyManager.shared.connectWallet()
+                } else {
+                    PrivyManager.shared.disconnectWallet()
+                }
+            }
+        }
+    }
     var credentialsPrimary: String? {
         get {
             var prefCredsPrimary: String? = nil
@@ -115,6 +129,7 @@ class Settings: ObservableObject {
             optionLocation = UserDefaults.standard.boolWithDefault(UserDefaults.PREF_OPTION_LOCATION, defaultValue: UserDefaults.PREF_OPTION_LOCATION_DEFAULT)
             optionPhone = UserDefaults.standard.boolWithDefault(UserDefaults.PREF_OPTION_PHONE, defaultValue: UserDefaults.PREF_OPTION_PHONE_DEFAULT)
             optionNetwork = UserDefaults.standard.boolWithDefault(UserDefaults.PREF_OPTION_NETWORK, defaultValue: UserDefaults.PREF_OPTION_NETWORK_DEFAULT)
+            optionWeb3Wallet = UserDefaults.standard.boolWithDefault(UserDefaults.PREF_OPTION_WEB3_WALLET, defaultValue: UserDefaults.PREF_OPTION_WEB3_WALLET_DEFAULT)
         }
         
         // Need an apple integrity key? Can be generated only if not running in extension.
@@ -159,6 +174,7 @@ extension UserDefaults {
     static let PREF_APP_INTEGRITY_KEY = "appIntegrityKey"
     static let PREF_OPTION_CREDENTIALS = "addCR"
     static let PREF_OPTION_AI = "blockAI"
+    static let PREF_OPTION_WEB3_WALLET = "connectWeb3Wallet"
     
     static let PREF_OPTION_NOTARY_DEFAULT = true
     static let PREF_OPTION_LOCATION_DEFAULT = false
@@ -166,6 +182,7 @@ extension UserDefaults {
     static let PREF_OPTION_NETWORK_DEFAULT = true
     static let PREF_OPTION_CREDENTIALS_DEFAULT = true
     static let PREF_OPTION_AI_DEFAULT = true
+    static let PREF_OPTION_WEB3_WALLET_DEFAULT = false
 
     func boolWithDefault(_ key:String, defaultValue:Bool) -> Bool {
         if object(forKey: key) == nil {
@@ -184,5 +201,6 @@ extension UserDefaults {
         removeObject(forKey: UserDefaults.PREF_APP_INTEGRITY_KEY)
         removeObject(forKey: UserDefaults.PREF_OPTION_CREDENTIALS)
         removeObject(forKey: UserDefaults.PREF_OPTION_AI)
+        removeObject(forKey: UserDefaults.PREF_OPTION_WEB3_WALLET)
     }
 }

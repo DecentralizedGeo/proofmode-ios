@@ -8,6 +8,7 @@
 import UIKit
 import SwiftUI
 import LibProofMode
+import PrivySDK
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -29,6 +30,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Override point for customization after application launch.
         Proof.shared.initializeWithDefaultKeys()
         Proof.shared.synchronousNotarization = false
+        
+        // Initialize Privy Manager
+        _ = PrivyManager.shared
         
         // this is not the same as manipulating the proxy directly
         let appearance = UINavigationBarAppearance()

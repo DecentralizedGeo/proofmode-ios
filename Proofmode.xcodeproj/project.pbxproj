@@ -91,6 +91,11 @@
 		92FED8F1299250F3000D3969 /* ProofmodeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92FED8F0299250F3000D3969 /* ProofmodeUITests.swift */; };
 		92FED8F3299250F3000D3969 /* ProofmodeUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92FED8F2299250F3000D3969 /* ProofmodeUITestsLaunchTests.swift */; };
 		AD586347A0454AC85E40BAC6 /* Pods_Proofmode.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8D318B3ECAA879AB0BF572CB /* Pods_Proofmode.framework */; };
+		F7359B9C2E43E99D009727C8 /* PrivyConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7359B9A2E43E99D009727C8 /* PrivyConfig.swift */; };
+		F7359B9D2E43E99D009727C8 /* PrivyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7359B9B2E43E99D009727C8 /* PrivyManager.swift */; };
+		F7359B9E2E43E99D009727C8 /* PrivyConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7359B9A2E43E99D009727C8 /* PrivyConfig.swift */; };
+		F7359B9F2E43E99D009727C8 /* PrivyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7359B9B2E43E99D009727C8 /* PrivyManager.swift */; };
+		F7CE89792E42B32100B77CF4 /* Privy in Frameworks */ = {isa = PBXBuildFile; productRef = F7CE89782E42B32100B77CF4 /* Privy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -234,6 +239,8 @@
 		A24945C0CF5862AB0D7F6C2E /* Pods_ShareExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ShareExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A26CAB93420B232E86275098 /* Pods-ShareExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ShareExtension.debug.xcconfig"; path = "Target Support Files/Pods-ShareExtension/Pods-ShareExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		E64B872E016C756CE6DA5BE0 /* Pods-ProofmodeTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ProofmodeTests.debug.xcconfig"; path = "Target Support Files/Pods-ProofmodeTests/Pods-ProofmodeTests.debug.xcconfig"; sourceTree = "<group>"; };
+		F7359B9A2E43E99D009727C8 /* PrivyConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivyConfig.swift; sourceTree = "<group>"; };
+		F7359B9B2E43E99D009727C8 /* PrivyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivyManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -244,6 +251,7 @@
 				923D47B5289964F700310497 /* CoreBluetooth.framework in Frameworks */,
 				AD586347A0454AC85E40BAC6 /* Pods_Proofmode.framework in Frameworks */,
 				92C589A02B21C9FC00A7409A /* SimpleC2PA in Frameworks */,
+				F7CE89792E42B32100B77CF4 /* Privy in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -315,6 +323,8 @@
 			isa = PBXGroup;
 			children = (
 				929B6FAF2DFC2486005E2CC4 /* TextFieldAlert.swift */,
+				F7359B9A2E43E99D009727C8 /* PrivyConfig.swift */,
+				F7359B9B2E43E99D009727C8 /* PrivyManager.swift */,
 				9245B41229703DB200F2707B /* Proofmode.entitlements */,
 				9247A0C428DE147300230C47 /* HowToVerifyProofData.txt */,
 				9225881824C843EB000B2B53 /* Library */,
@@ -505,6 +515,7 @@
 			name = Proofmode;
 			packageProductDependencies = (
 				92C5899F2B21C9FC00A7409A /* SimpleC2PA */,
+				F7CE89782E42B32100B77CF4 /* Privy */,
 			);
 			productName = Proofmode;
 			productReference = 9210217B24BEFA7F006E597F /* Proofmode.app */;
@@ -607,6 +618,7 @@
 			mainGroup = 9210217224BEFA7F006E597F;
 			packageReferences = (
 				92C5899E2B21C9FC00A7409A /* XCRemoteSwiftPackageReference "simple-c2pa" */,
+				F7CE89772E42B32100B77CF4 /* XCRemoteSwiftPackageReference "privy-ios" */,
 			);
 			productRefGroup = 9210217C24BEFA7F006E597F /* Products */;
 			projectDirPath = "";
@@ -822,6 +834,8 @@
 				9205589529D7376C00DA7922 /* ShareSheetPopup.swift in Sources */,
 				92CA21A22ABDD0B4002DDB47 /* VideoPlayerViewModel.swift in Sources */,
 				92E42B5524C1A89C007332E4 /* WebView.swift in Sources */,
+				F7359B9C2E43E99D009727C8 /* PrivyConfig.swift in Sources */,
+				F7359B9D2E43E99D009727C8 /* PrivyManager.swift in Sources */,
 				9264285C29A8F9C90089C7DA /* ActivityView.swift in Sources */,
 				92E42BA924C1F1B9007332E4 /* SettingsView.swift in Sources */,
 				924970262A0A558F00ACDFA2 /* EnvironmentValues+Proofmode+Shared.swift in Sources */,
@@ -855,6 +869,8 @@
 				9296FA2A29700EA200F268EE /* Styles.swift in Sources */,
 				928BCD532B234854003BDB69 /* ActivityDataModel.xcdatamodeld in Sources */,
 				9234509B2AFE74D8006FD9FB /* KeyChain.swift in Sources */,
+				F7359B9E2E43E99D009727C8 /* PrivyConfig.swift in Sources */,
+				F7359B9F2E43E99D009727C8 /* PrivyManager.swift in Sources */,
 				924970222A0A54C000ACDFA2 /* CameraItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1319,6 +1335,14 @@
 				minimumVersion = 0.0.13;
 			};
 		};
+		F7CE89772E42B32100B77CF4 /* XCRemoteSwiftPackageReference "privy-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/privy-io/privy-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 2.3.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1331,6 +1355,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 92C5899E2B21C9FC00A7409A /* XCRemoteSwiftPackageReference "simple-c2pa" */;
 			productName = SimpleC2PA;
+		};
+		F7CE89782E42B32100B77CF4 /* Privy */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F7CE89772E42B32100B77CF4 /* XCRemoteSwiftPackageReference "privy-ios" */;
+			productName = Privy;
 		};
 /* End XCSwiftPackageProductDependency section */
 
